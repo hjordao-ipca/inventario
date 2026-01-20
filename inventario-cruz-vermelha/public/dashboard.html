@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard Inventário - Cruz Vermelha</title>
+
+    <link rel="stylesheet" href="/dashboard.css" />
+
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <img src="/assets/cvp.png" alt="Cruz Vermelha Portuguesa" class="logo-cvp" />
+        <h1>Dashboard do Inventário de Produtos</h1>
+    </header>
+
+
+    <!-- ======= KPIs - linha 1 ======= -->
+    <section class="kpi-grid top-row">
+        <div class="kpi-card">
+            <i data-feather="package"></i>
+            <h3>Total de Produtos</h3>
+            <span id="kpi-total-produtos">0</span>
+        </div>
+
+        <div class="kpi-card">
+            <i data-feather="layers"></i>
+            <h3>Total de Unidades</h3>
+            <span id="kpi-total-unidades">0</span>
+        </div>
+    </section>
+
+    <!-- ======= KPIs - linha 2 (cores) ======= -->
+    <section class="kpi-grid color-row">
+
+        <div class="kpi-card green">
+            <i data-feather="check-circle"></i>
+            <h3>Verde</h3>
+            <div class="kpi-values">
+                <p>Produtos: <span id="kpi-green-produtos">0</span></p>
+                <p>Unidades: <span id="kpi-green-unidades">0</span></p>
+            </div>
+        </div>
+
+        <div class="kpi-card yellow">
+            <i data-feather="alert-triangle"></i>
+            <h3>Amarelo</h3>
+            <div class="kpi-values">
+                <p>Produtos: <span id="kpi-yellow-produtos">0</span></p>
+                <p>Unidades: <span id="kpi-yellow-unidades">0</span></p>
+            </div>
+        </div>
+
+        <div class="kpi-card orange">
+            <i data-feather="clock"></i>
+            <h3>Laranja</h3>
+            <div class="kpi-values">
+                <p>Produtos: <span id="kpi-orange-produtos">0</span></p>
+                <p>Unidades: <span id="kpi-orange-unidades">0</span></p>
+            </div>
+        </div>
+
+        <div class="kpi-card red">
+            <i data-feather="x-circle"></i>
+            <h3>Vermelho</h3>
+            <div class="kpi-values">
+                <p>Produtos: <span id="kpi-red-produtos">0</span></p>
+                <p>Unidades: <span id="kpi-red-unidades">0</span></p>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="content-container">
+        <!-- FILTERS -->
+        <div class="filters">
+            <input id="search" type="text" placeholder="Pesquisar..." />
+
+            <select id="filterColor">
+                <option value="">Estado (todas)</option>
+                <option value="green">Verde</option>
+                <option value="yellow">Amarelo</option>
+                <option value="orange">Laranja</option>
+                <option value="red">Vermelho</option>
+            </select>
+
+            <select id="filterLocation">
+                <option value="">Localização (todas)</option>
+            </select>
+
+            <select id="filterFamily">
+                <option value="">Família (todas)</option>
+            </select>
+
+            <div>
+                <label>Data início</label>
+                <input id="filterStart" type="date" />
+            </div>
+
+            <div>
+                <label>Data fim</label>
+                <input id="filterEnd" type="date" />
+            </div>
+
+            <button id="btnClear">Limpar filtros</button>
+        </div>
+
+        <!-- TABLE -->
+        <table id="products">
+            <thead>
+                <tr>
+                    <th data-sort="color">Estado</th>
+                    <th data-sort="name">Nome</th>
+                    <th data-sort="family">Família</th>
+                    <th data-sort="quantity">Qtd</th>
+                    <th data-sort="location">Localização</th>
+                    <th data-sort="receivedDate">Recebido</th>
+                    <th data-sort="daysOld">Dias</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            <button id="prevPage">Anterior</button>
+            <span id="pageInfo"></span>
+            <button id="nextPage">Seguinte</button>
+
+            <label>Itens por página</label>
+            <select id="selectPageSize">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+            </select>
+        </div>
+
+        <!-- CHARTS -->
+        <div class="charts">
+            <div class="chart-card">
+                <canvas id="chartFamily" width="600" height="400"></canvas>
+            </div>
+            <div class="chart-card">
+                <canvas id="chartLocation" width="600" height="400"></canvas>
+            </div>
+        </div>
+
+    </div>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Desenvolvido em parceria com o IPCA</p>
+        <img src="/assets/ipca.png" alt="IPCA" class="logo-ipca" />
+    </footer>
+
+    <!-- Chart.js -->
+    <script src="/js/Chart.js"></script>
+    <script src="/dashboard.js"></script>
+</body>
+
+</html>

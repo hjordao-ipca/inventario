@@ -1,0 +1,65 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "family": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Vestuário",
+        "Calçado",
+        "Brinquedos",
+        "Puericultura",
+        "Utensílios",
+        "Produtos para a casa",
+        "Livros",
+        "Alimentação"
+      ]
+    },
+    "size": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true
+    },
+    "location": {
+      "type": "string"
+    },
+    "condition": {
+      "type": "string"
+    },
+    "receivedDate": {
+      "type": "date"
+    },
+    "notes": {
+      "type": "blocks"
+    },
+    "image": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}
