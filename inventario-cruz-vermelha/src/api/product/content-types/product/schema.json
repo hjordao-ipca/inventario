@@ -60,6 +60,9 @@
         "videos",
         "audios"
       ]
+    },
+    "expireDate": {
+      "type": "date"
     }
   }
 }
