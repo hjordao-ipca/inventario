@@ -1,0 +1,142 @@
+<mxfile host="app.diagrams.net" agent="GPT-5.3-Codex">
+  <diagram id="usecase1" name="Use Case Diagram">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" value="Sistema de Gestao de Inventario e Distribuicao" vertex="1">
+          <mxGeometry height="1180" width="1540" x="320" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Administrador" vertex="1">
+          <mxGeometry height="140" width="70" x="70" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_donor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Doador / Fornecedor" vertex="1">
+          <mxGeometry height="140" width="70" x="70" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_beneficiary" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Carenciado" vertex="1">
+          <mxGeometry height="140" width="70" x="70" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_social" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Tecnico Social" vertex="1">
+          <mxGeometry height="140" width="70" x="1960" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_operator" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Operador de Armazem" vertex="1">
+          <mxGeometry height="140" width="70" x="1960" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_auth" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Autenticar Utilizador" vertex="1">
+          <mxGeometry height="70" width="220" x="470" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_manage_users" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Gerir Utilizadores e Papeis" vertex="1">
+          <mxGeometry height="70" width="300" x="430" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_manage_products" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Registar / Atualizar Produtos" vertex="1">
+          <mxGeometry height="70" width="300" x="430" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_stock_view" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consultar Stock e Localizacoes" vertex="1">
+          <mxGeometry height="70" width="300" x="430" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_approve_req" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Aprovar / Rejeitar Pedidos" vertex="1">
+          <mxGeometry height="70" width="300" x="430" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reports" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consultar Dashboard e Relatorios" vertex="1">
+          <mxGeometry height="70" width="300" x="430" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_submit_donation" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Submeter Doacao" vertex="1">
+          <mxGeometry height="70" width="250" x="860" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_track_donation" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Acompanhar Estado da Doacao" vertex="1">
+          <mxGeometry height="70" width="250" x="860" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_submit_request" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Submeter Pedido de Bens" vertex="1">
+          <mxGeometry height="70" width="250" x="860" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_track_request" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Consultar Estado do Pedido" vertex="1">
+          <mxGeometry height="70" width="250" x="860" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_confirm_receipt" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Confirmar Rececao de Apoio" vertex="1">
+          <mxGeometry height="70" width="250" x="860" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_validate_need" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Validar Necessidade Social" vertex="1">
+          <mxGeometry height="70" width="280" x="1250" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_receive_goods" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Rececionar e Armazenar Bens" vertex="1">
+          <mxGeometry height="70" width="280" x="1250" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dispatch_goods" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Separar e Entregar Bens" vertex="1">
+          <mxGeometry height="70" width="280" x="1250" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_update_stock" parent="1" style="ellipse;whiteSpace=wrap;html=1;dashed=1;" value="Atualizar Stock" vertex="1">
+          <mxGeometry height="70" width="220" x="1590" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_alerts" parent="1" style="ellipse;whiteSpace=wrap;html=1;dashed=1;" value="Emitir Alertas" vertex="1">
+          <mxGeometry height="70" width="220" x="1590" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;" target="uc_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;" target="uc_manage_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;" target="uc_manage_products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;" target="uc_stock_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;" target="uc_approve_req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;" target="uc_reports">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="actor_donor" style="endArrow=none;html=1;" target="uc_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="actor_donor" style="endArrow=none;html=1;" target="uc_submit_donation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="actor_donor" style="endArrow=none;html=1;" target="uc_track_donation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="actor_beneficiary" style="endArrow=none;html=1;" target="uc_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="actor_beneficiary" style="endArrow=none;html=1;" target="uc_submit_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="actor_beneficiary" style="endArrow=none;html=1;" target="uc_track_request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="actor_beneficiary" style="endArrow=none;html=1;" target="uc_confirm_receipt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="actor_social" style="endArrow=none;html=1;" target="uc_validate_need">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="actor_social" style="endArrow=none;html=1;" target="uc_approve_req">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="actor_operator" style="endArrow=none;html=1;" target="uc_receive_goods">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="actor_operator" style="endArrow=none;html=1;" target="uc_dispatch_goods">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include1" edge="1" parent="1" source="uc_submit_donation" style="dashed=1;endArrow=open;html=1;" target="uc_receive_goods" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include2" edge="1" parent="1" source="uc_receive_goods" style="dashed=1;endArrow=open;html=1;" target="uc_update_stock" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include3" edge="1" parent="1" source="uc_dispatch_goods" style="dashed=1;endArrow=open;html=1;" target="uc_update_stock" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include4" edge="1" parent="1" source="uc_stock_view" style="dashed=1;endArrow=open;html=1;" target="uc_alerts" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="include5" edge="1" parent="1" source="uc_approve_req" style="dashed=1;endArrow=open;html=1;" target="uc_validate_need" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
