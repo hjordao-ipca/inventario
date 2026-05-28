@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" agent="GPT-5.3-Codex">
+  <diagram id="class1" name="Class Diagram">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;User&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;name: string&lt;br/&gt;email: string&lt;br/&gt;passwordHash: string&lt;br/&gt;role: UserRole&lt;br/&gt;isActive: boolean&lt;br/&gt;createdAt: DateTime&lt;hr/&gt;+ authenticate()&lt;br/&gt;+ hasPermission()" vertex="1">
+          <mxGeometry height="230" width="280" x="80" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="beneficiary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Beneficiary&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;householdSize: int&lt;br/&gt;vulnerabilityScore: int&lt;br/&gt;address: string&lt;br/&gt;phone: string&lt;br/&gt;status: BeneficiaryStatus&lt;hr/&gt;+ requestGoods()" vertex="1">
+          <mxGeometry height="210" width="280" x="80" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="donor" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Donor&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;organizationName: string&lt;br/&gt;contactPerson: string&lt;br/&gt;phone: string&lt;br/&gt;type: DonorType&lt;hr/&gt;+ submitDonation()" vertex="1">
+          <mxGeometry height="190" width="280" x="40" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="product" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Product&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;name: string&lt;br/&gt;family: ProductFamily&lt;br/&gt;quantity: int&lt;br/&gt;location: string&lt;br/&gt;condition: ProductCondition&lt;br/&gt;receivedAt: Date&lt;br/&gt;expiryDate: Date?&lt;br/&gt;daysOld: int&lt;br/&gt;colorStatus: ColorStatus&lt;hr/&gt;+ computeDaysOld()&lt;br/&gt;+ computeColorStatus()&lt;br/&gt;+ increaseStock(qty)&lt;br/&gt;+ decreaseStock(qty)" vertex="1">
+          <mxGeometry height="300" width="320" x="520" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="donation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Donation&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;code: string&lt;br/&gt;status: DonationStatus&lt;br/&gt;expectedDeliveryDate: Date&lt;br/&gt;receivedDate: Date?&lt;br/&gt;notes: text&lt;hr/&gt;+ validate()&lt;br/&gt;+ markReceived()&lt;br/&gt;+ cancel()" vertex="1">
+          <mxGeometry height="220" width="320" x="520" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;Request&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;code: string&lt;br/&gt;status: RequestStatus&lt;br/&gt;priority: RequestPriority&lt;br/&gt;requestedAt: DateTime&lt;br/&gt;validatedAt: DateTime?&lt;br/&gt;decidedAt: DateTime?&lt;br/&gt;scheduledAt: DateTime?&lt;br/&gt;deliveredAt: DateTime?&lt;br/&gt;notes: text&lt;hr/&gt;+ validateNeed()&lt;br/&gt;+ approve()&lt;br/&gt;+ reject()&lt;br/&gt;+ scheduleDelivery()&lt;br/&gt;+ markDelivered()" vertex="1">
+          <mxGeometry height="340" width="320" x="520" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="requestItem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;RequestItem&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;requestedQty: int&lt;br/&gt;approvedQty: int&lt;br/&gt;fulfilledQty: int&lt;hr/&gt;+ approveQty()" vertex="1">
+          <mxGeometry height="180" width="260" x="1060" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="donationItem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;DonationItem&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;quantity: int&lt;br/&gt;condition: ProductCondition&lt;hr/&gt;+ normalizeProduct()" vertex="1">
+          <mxGeometry height="180" width="260" x="1030" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="movement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;InventoryMovement&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;type: MovementType&lt;br/&gt;quantity: int&lt;br/&gt;reason: string&lt;br/&gt;sourceLocation: string?&lt;br/&gt;targetLocation: string?&lt;br/&gt;occurredAt: DateTime&lt;hr/&gt;+ applyToStock()" vertex="1">
+          <mxGeometry height="220" width="300" x="1360" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="pickup" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;" value="&lt;b&gt;PickupDelivery&lt;/b&gt;&lt;hr/&gt;id: UUID&lt;br/&gt;type: PickupDeliveryType&lt;br/&gt;status: PickupDeliveryStatus&lt;br/&gt;scheduledFor: DateTime&lt;br/&gt;completedAt: DateTime?&lt;br/&gt;address: string&lt;br/&gt;proofImageUrl: string?&lt;hr/&gt;+ schedule()&lt;br/&gt;+ complete()" vertex="1">
+          <mxGeometry height="250" width="300" x="980" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;DashboardService&lt;/b&gt;&lt;hr/&gt;+ getKpis()&lt;br/&gt;+ getAgingBuckets()&lt;br/&gt;+ getLowStockAlerts()&lt;br/&gt;+ getRequestMetrics()" vertex="1">
+          <mxGeometry height="170" width="300" x="1360" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_u_b" edge="1" parent="1" source="user" style="endArrow=block;html=1;" target="beneficiary" value="1 - 0..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_u_d" edge="1" parent="1" source="user" style="endArrow=block;html=1;" target="donor" value="1 - 0..1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_donation_donor" edge="1" parent="1" source="donor" style="endArrow=none;html=1;" target="donation" value="Donor 1 - * Donation">
+          <mxGeometry relative="1" x="0.4428" y="33" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_donation_item" edge="1" parent="1" source="donation" style="endArrow=diamondThin;html=1;" target="donationItem" value="Donation 1 - * DonationItem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_di_product" edge="1" parent="1" source="donationItem" style="endArrow=none;html=1;" target="product" value="* - 1 Product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_request_benef" edge="1" parent="1" source="beneficiary" style="endArrow=none;html=1;" target="request" value="Beneficiary 1 - * Request">
+          <mxGeometry relative="1" x="0.4032" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_request_item" edge="1" parent="1" source="request" style="endArrow=diamondThin;html=1;" target="requestItem" value="Request 1 - * RequestItem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ri_product" edge="1" parent="1" source="requestItem" style="endArrow=none;html=1;" target="product" value="* - 1 Product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_move_product" edge="1" parent="1" source="product" style="endArrow=none;html=1;" target="movement" value="Product 1 - * Movement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_move_request" edge="1" parent="1" source="request" style="endArrow=none;html=1;dashed=1;" target="movement" value="Request 0..1 - * Movement">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pd_request" edge="1" parent="1" source="request" style="endArrow=none;html=1;" target="pickup" value="Request 1 - 0..1 PickupDelivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_dashboard_product" edge="1" parent="1" source="dashboard" style="dashed=1;endArrow=open;html=1;" target="product" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_dashboard_request" edge="1" parent="1" source="dashboard" style="dashed=1;endArrow=open;html=1;" target="request" value="uses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
